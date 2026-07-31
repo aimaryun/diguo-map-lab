@@ -1,0 +1,9 @@
+# 忽略
+node_modules/
+client/node_modules/
+client/dist/
+.env
+*.log
+.DS_Store
+.vscode/
+.idea/

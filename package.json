@@ -1,0 +1,28 @@
+{
+  "name": "aoe4-map-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "帝国时代4地图攻略研究所",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c gold,cyan \"npm run server\" \"npm run client\"",
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client",
+    "install:all": "npm install && npm install --prefix client",
+    "build": "npm install --prefix client && npm run build --prefix client",
+    "start": "node server/index.js",
+    "share": "npm run build && node server/index.js",
+    "tunnel": "cloudflared tunnel --url http://127.0.0.1:3001"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
